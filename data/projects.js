@@ -1,10 +1,20 @@
 /* PROJECTS DATA: add a project by copying one object below. No HTML changes needed.
-   type:         "personal" (can show demo/video/repo) or "client" (case study only, never a demo or repo)
+   type:         "personal" or "research" (can show demo/video/repo) or "client" (case study only, never a demo or repo)
    image:        screenshot path, e.g. "assets/img/my-project.jpg" (blur anything sensitive first)
    videoUrl:     optional screen recording (.mp4/.webm file in assets/video/) used instead of the image
    demoUrl, githubUrl, caseStudyUrl: optional; buttons only appear when filled in
    Everything below is taken from your CV. Roles, outcomes and links marked TODO are for you to fill in. */
 const PROJECTS = [
+  {
+    title: "Phishing Email Detection for SMEs",
+    summary: "A lightweight machine learning framework for detecting phishing emails on resource-constrained devices used by small and medium enterprises. Trained and evaluated on a Kaggle dataset of about 82,000 emails and written up as an IEEE-style research paper.",
+    stack: ["Machine Learning"],        // TODO: add the languages and libraries you used
+    role: "Developer",
+    type: "research",
+    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""
+    // TODO: add results (only figures you are happy to publish) and the paper/publication status once decided.
+    // TODO: Gmail API demo is planned but NOT built yet. When it exists, put its link in demoUrl or its recording in videoUrl.
+  },
   {
     title: "Face Recognition Attendance System",
     summary: "Automated attendance using real-time face detection, with a Flask web interface for processing and logging.",

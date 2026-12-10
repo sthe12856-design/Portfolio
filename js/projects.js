@@ -28,7 +28,7 @@
     card.innerHTML = `
       <div class="card__media">${media}</div>
       <div class="card__body">
-        <p class="card__badge${client ? ' card__badge--client' : ''}">${client ? 'Client work · case study' : 'Personal project'}</p>
+        <p class="card__badge${client ? ' card__badge--client' : ''}">${client ? 'Client work · case study' : p.type === 'research' ? 'Research project' : 'Personal project'}</p>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <p class="card__role"><strong>Role:</strong> ${esc(p.role)}</p>
