@@ -8,12 +8,14 @@
   <meta name="description" content="Sthembiso Mwelase, full-stack developer in Durban, South Africa. ICT graduate (Durban University of Technology).">
   <!-- Set theme before first paint to avoid a flash. Uses saved choice, else the OS preference. -->
   <script>
+    document.documentElement.classList.add('js');
     document.documentElement.dataset.theme = localStorage.getItem('theme') ||
       (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
   <link rel="preload" as="image" href="assets/me.png" fetchpriority="high">
 </head>
 <body>
@@ -21,6 +23,9 @@
 
   <header class="site-header">
     <a class="brand" href="#top">Sthembiso Mwelase</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    </nav>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light mode"></button>
   </header>
 
@@ -36,7 +41,7 @@
         <h1 id="hero-title" class="hero__title reveal" style="--i:1"><span>Full-Stack</span> Developer</h1>
 
         <!-- Without JS (or with reduced motion) the static text below is what people see. -->
-        <p class="hero__roles reveal" style="--i:2" data-roles="Django / Python|.NET|Azure|WhatsApp integrations"><span>Django / Python</span></p>
+        <p class="hero__roles reveal" style="--i:2" data-roles="Django / Python|C# / .NET|Angular|Azure"><span>Django / Python</span></p>
 
         <!-- TODO: review this subtitle. It only uses the skills you listed; reword in your own voice. -->
         <p class="hero__sub reveal" style="--i:3">I build web apps and integrations with Python, .NET and Azure, from Durban, South Africa.</p>
@@ -56,9 +61,73 @@
         </div>
       </div>
     </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section__inner">
+        <h2 id="about-title" class="rv">About me</h2>
+        <div class="about">
+          <div class="rv" style="--i:1">
+            <!-- TODO: rewrite in your own voice. Everything here comes from your CV and your messages. -->
+            <p>I'm a software developer from Durban with an Advanced Diploma in ICT (Applications Development) from the Durban University of Technology.</p>
+            <p>Over two years of internships I've built and shipped real things: an incident reporting system with live notifications, a parking management system, and the Azure design for a logistics client's vehicle tracking. I also tutored programming students at DUT.</p>
+            <p>I've done research on phishing detection too. <!-- TODO: add a sentence or two on the research (topic, method, result) --></p>
+            <p>I'm looking for a developer role anywhere in South Africa and I'm happy to relocate.</p>
+          </div>
+          <ul class="facts rv" style="--i:2">
+            <li><span>Based in</span><strong>Durban, South Africa</strong></li>
+            <li><span>Education</span><strong>Advanced Diploma in ICT, Applications Development (DUT)</strong></li>
+            <li><span>Languages</span><strong>English, isiZulu</strong></li>
+            <li><span>Open to</span><strong>Junior developer roles, relocation OK</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS (chips are built from data/skills.js) -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="section__inner">
+        <h2 id="skills-title" class="rv">Technical skills</h2>
+        <p class="section__lead rv" style="--i:1">The tools I work with day to day.</p>
+        <div id="skills-groups"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (cards are built from data/projects.js) -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section__inner">
+        <h2 id="projects-title" class="rv">Projects</h2>
+        <p class="section__lead rv" style="--i:1">Personal projects can show a demo or repo. Client work is shown as case studies only.</p>
+        <div id="project-list" class="cards"></div>
+        <noscript><p>Enable JavaScript to see the project cards.</p></noscript>
+      </div>
+    </section>
+
+    <!-- LINKS / CONTACT -->
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
+      <div class="section__inner">
+        <h2 id="contact-title" class="rv">Find me online</h2>
+        <p class="section__lead rv" style="--i:1">My code is on GitHub and my work history is on LinkedIn. Email is the quickest way to reach me.</p>
+        <div class="links">
+          <a class="link-card rv" style="--i:0" href="https://github.com/sthe12856-design" target="_blank" rel="noopener">
+            <img class="mono" src="assets/icons/github.svg" alt="" width="32" height="32" loading="lazy"><div><strong>GitHub</strong><span>sthe12856-design</span></div></a>
+          <a class="link-card rv" style="--i:1" href="https://www.linkedin.com/in/sthembiso-mwelase-27775629a" target="_blank" rel="noopener">
+            <img src="assets/icons/linkedin.svg" alt="" width="32" height="32" loading="lazy"><div><strong>LinkedIn</strong><span>Sthembiso Mwelase</span></div></a>
+          <a class="link-card rv" style="--i:2" href="mailto:sthe12856@gmail.com">
+            <span class="link-card__icon" aria-hidden="true">✉️</span><div><strong>Email</strong><span>sthe12856@gmail.com</span></div></a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">© 2026 Sthembiso Mwelase</footer>
 
   <script src="js/theme.js"></script>
   <script src="js/hero.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/reveal.js"></script>
 </body>
 </html>
