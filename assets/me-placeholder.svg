@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="600" viewBox="0 0 480 600" role="img" aria-label="Photo placeholder">
+  <!-- TODO: replace by adding your real photo at assets/me.png. This is only a stand-in silhouette. -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99f6e4"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
+  <path d="M240 40c-60 0-100 46-100 108 0 56 34 100 100 100s100-44 100-100c0-62-40-108-100-108zM60 600c0-120 70-196 180-196s180 76 180 196z" fill="url(#g)"/>
+</svg>

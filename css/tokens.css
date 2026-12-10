@@ -1,0 +1,37 @@
+/* Design tokens: colours, type, spacing. Change the accent here and it updates everywhere. */
+:root {
+  --accent: #0f766e;          /* one accent colour (teal) */
+  --accent-contrast: #ffffff;
+  --bg: #fafafa;
+  --text: #14171f;
+  --muted: #4b5563;
+  --surface: rgba(255, 255, 255, 0.65);
+  --border: rgba(20, 23, 31, 0.12);
+
+  /* Hero gradient blob colours (soft pastels) */
+  --blob-pink: #fbcfe8;
+  --blob-lavender: #ddd6fe;
+  --blob-blue: #bae6fd;
+  --blob-mint: #a7f3d0;
+  --blob-opacity: 0.9;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 999px;
+  --max: 68rem;
+}
+[data-theme="dark"] {
+  --accent: #2dd4bf;
+  --accent-contrast: #052e2b;
+  --bg: #0b0d12;
+  --text: #f3f4f6;
+  --muted: #b4bac6;
+  --surface: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.16);
+
+  /* Deeper, lower-key versions so the hero stays readable in dark mode */
+  --blob-pink: #9d174d;
+  --blob-lavender: #5b21b6;
+  --blob-blue: #075985;
+  --blob-mint: #047857;
+  --blob-opacity: 0.55;
+}

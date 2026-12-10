@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sthembiso Mwelase | Full-Stack Developer</title>
+  <!-- TODO: finalise meta description, Open Graph tags, favicon and canonical URL (SEO step) -->
+  <meta name="description" content="Sthembiso Mwelase, full-stack developer in Durban, South Africa. ICT Honours graduate (DUT).">
+  <!-- Set theme before first paint to avoid a flash. Uses saved choice, else the OS preference. -->
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="preload" as="image" href="assets/me.png" fetchpriority="high">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Sthembiso Mwelase</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light mode"></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--pink"></span><span class="blob blob--lavender"></span>
+        <span class="blob blob--blue"></span><span class="blob blob--mint"></span>
+      </div>
+
+      <div class="hero__inner">
+        <p class="hero__greeting reveal" style="--i:0">Hey, I'm Sthembiso <span class="wave" aria-hidden="true">👋</span></p>
+        <h1 id="hero-title" class="hero__title reveal" style="--i:1"><span>Full-Stack</span> Developer</h1>
+
+        <!-- Without JS (or with reduced motion) the static text below is what people see. -->
+        <p class="hero__roles reveal" style="--i:2" data-roles="Django / Python|.NET|Azure|WhatsApp integrations"><span>Django / Python</span></p>
+
+        <!-- TODO: review this subtitle. It only uses the skills you listed; reword in your own voice. -->
+        <p class="hero__sub reveal" style="--i:3">I build web apps and integrations with Python, .NET and Azure, from Durban, South Africa.</p>
+
+        <div class="hero__cta reveal" style="--i:4">
+          <a class="btn btn--primary" href="#projects">View projects</a>
+          <a class="btn" href="assets/Sthembiso-Mwelase-CV.pdf" download>Download CV</a> <!-- TODO: add your CV PDF at this path -->
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+
+        <div class="hero__photo-tilt reveal" style="--i:5">
+          <div class="hero__photo-float">
+            <!-- Hero image: NOT lazy-loaded (it's the LCP element). Everything below the fold will be lazy. -->
+            <img class="hero__photo" src="assets/me.png" width="480" height="600" fetchpriority="high" decoding="async"
+                 alt="Portrait of Sthembiso Mwelase"> <!-- TODO: adjust alt text if you like -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script src="js/hero.js"></script>
+</body>
+</html>
