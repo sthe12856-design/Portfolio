@@ -7,13 +7,14 @@
   --muted: #4b5563;
   --surface: rgba(255, 255, 255, 0.65);
   --border: rgba(20, 23, 31, 0.12);
+  --chip-bg: rgba(255, 255, 255, 0.7);   /* soft translucent chips on light */
 
   /* Hero gradient blob colours (soft pastels) */
-  --blob-pink: #fbcfe8;
-  --blob-lavender: #ddd6fe;
-  --blob-blue: #bae6fd;
-  --blob-mint: #a7f3d0;
-  --blob-opacity: 0.9;
+  --blob-pink: #f9a8d4;
+  --blob-lavender: #c4b5fd;
+  --blob-blue: #7dd3fc;
+  --blob-mint: #6ee7b7;
+  --blob-opacity: 0.75;
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 999px;
@@ -27,6 +28,7 @@
   --muted: #b4bac6;
   --surface: rgba(255, 255, 255, 0.07);
   --border: rgba(255, 255, 255, 0.16);
+  --chip-bg: #171b24;                    /* dark chips on dark */
 
   /* Deeper, lower-key versions so the hero stays readable in dark mode */
   --blob-pink: #9d174d;
