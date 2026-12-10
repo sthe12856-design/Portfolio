@@ -42,7 +42,9 @@
 .hero__photo-float::before { /* soft glow behind the photo */
   content: ""; position: absolute; inset: 10% 5% 0; z-index: -1; border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%); }
-.hero__photo { width: min(78vw, 22rem); aspect-ratio: 4 / 5; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25)); }
+.hero__photo { width: min(62vw, 18rem); aspect-ratio: 722 / 1080; object-fit: contain; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25));
+  /* The cutout is cropped at the legs, so fade the bottom edge into the background */
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
 /* Not a transparent cutout? Add class "hero__photo--blob" to the <img> for a rounded blob mask. */
 .hero__photo--blob { object-fit: cover; border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%; filter: none; box-shadow: 0 24px 50px -20px rgba(0,0,0,.4); }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
