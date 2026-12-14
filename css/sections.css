@@ -41,6 +41,7 @@
 .card__media img, .card__media iframe, .card__media video { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
 .card__pending { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font-size: .9rem; color: var(--muted); }
 .card__media img + .card__pending { inset: auto .6rem .6rem auto; padding: .2rem .7rem; border-radius: var(--radius); background: var(--bg); }
+.card__media video { object-fit: contain; }
 .card__play { width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative; display: block; }
 .card__play span { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 3.5rem; height: 3.5rem; border-radius: 50%;
   display: grid; place-items: center; background: var(--accent); color: var(--accent-contrast); font-size: 1.2rem; transition: scale .2s; }

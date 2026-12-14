@@ -24,14 +24,12 @@ const PROJECTS = [
     thumbnail: "assets/images/projects/dsac-reporting/thumbnail.webp", videoUrl: "assets/videos/dsac-demo.mp4", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
-    title: "Funeral Cover Management System",
-    summary: "Funeral cover application and policy management system, built as a demo for a funeral insurance provider (not a live product).",
+    title: "Isulami",
+    summary: "Funeral services website with plan comparison, a step-by-step online application with digital signature, branch location and client account login.",
     stack: ["Django", "PostgreSQL", "PayFast", "WhatsApp bot"],
     role: "Developer",
     status: "Demo",
-    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
-    // The provider has not given permission to be named: keep their name and branding
-    // out of this file, the thumbnail, the video and any repo link.
+    thumbnail: "assets/images/projects/isulami/thumbnail.webp", videoUrl: "assets/videos/isulami-walkthrough.mp4", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
     title: "MzansiBuilds",
@@ -40,14 +38,6 @@ const PROJECTS = [
     role: "Developer",
     status: "Personal project",
     thumbnail: "assets/images/projects/mzansibuilds/thumbnail.webp", videoUrl: "assets/videos/mzansibuilds-demo.mp4", repoUrl: "", demoUrl: "", caseStudyUrl: ""
-  },
-  {
-    title: "Isulami",
-    summary: "Description coming soon.",   // TODO: one-line description
-    stack: [],                             // TODO: stack
-    role: "Developer",
-    status: "Coming soon",                 // TODO: Demo / Personal project / etc.
-    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
     title: "Incident Reporting System",
