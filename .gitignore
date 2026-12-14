@@ -1,0 +1,12 @@
+# Raw recordings stay on this machine (the README is kept)
+assets/videos/*
+!assets/videos/README.md
+*.mp4
+*.mov
+*.mkv
+
+node_modules/
+
+# Never commit personal documents
+private/
+*_private.*
