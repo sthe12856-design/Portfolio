@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/sections.css">
-  <link rel="preload" as="image" href="assets/me.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/me.webp" fetchpriority="high">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,11 +53,15 @@
           <a class="btn" href="#contact">Contact</a>
         </div>
 
-        <div class="hero__photo-tilt reveal" style="--i:5">
-          <div class="hero__photo-float">
-            <!-- Hero image: NOT lazy-loaded (it's the LCP element). Everything below the fold will be lazy. -->
-            <img class="hero__photo" src="assets/me.png" width="722" height="1080" fetchpriority="high" decoding="async"
-                 alt="Portrait of Sthembiso Mwelase"> <!-- TODO: adjust alt text if you like -->
+        <!-- Stage: holds the photo, and the optional 3D canvas that js/hero3d-loader.js adds behind it.
+             The entrance animation lives here so it can't override the mouse tilt on the element inside. -->
+        <div class="hero__stage">
+          <div class="hero__photo-tilt">
+            <div class="hero__photo-float">
+              <!-- Hero image: NOT lazy-loaded (it's the LCP element). Everything below the fold is lazy. -->
+              <img class="hero__photo" src="assets/me.webp" width="722" height="1080" fetchpriority="high" decoding="async"
+                   alt="Portrait of Sthembiso Mwelase">
+            </div>
           </div>
         </div>
       </div>
@@ -131,5 +135,6 @@
   <script src="js/skills.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/reveal.js"></script>
+  <script src="js/hero3d-loader.js"></script>
 </body>
 </html>

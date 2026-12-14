@@ -16,6 +16,11 @@
   --blob-mint: #6ee7b7;
   --blob-opacity: 0.75;
 
+  /* 3D hero shapes (read by src/hero3d.js) */
+  --shape-1: #8b5cf6;
+  --shape-2: #ec4899;
+  --shape-3: #14b8a6;
+
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --radius: 999px;
   --max: 68rem;
@@ -36,4 +41,8 @@
   --blob-blue: #075985;
   --blob-mint: #047857;
   --blob-opacity: 0.55;
+
+  --shape-1: #a78bfa;
+  --shape-2: #f472b6;
+  --shape-3: #2dd4bf;
 }

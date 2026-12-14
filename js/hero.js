@@ -5,7 +5,11 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const photo = document.querySelector('.hero__photo');
 photo.addEventListener('error', () => { photo.src = 'assets/me-placeholder.svg'; }, { once: true });
 
-if (!reduce) {
+// Phones get one static line instead of the rotator, to keep slow processors idle.
+const small = matchMedia('(max-width: 47.99rem)').matches;
+if (small) document.querySelector('[data-roles] span').textContent = 'Python · .NET · Azure';
+
+if (!reduce && !small) {
   // ---- Role rotator: fade out, swap text, fade in. Pauses when the tab is hidden. ----
   const el = document.querySelector('[data-roles]');
   const roles = el.dataset.roles.split('|');
