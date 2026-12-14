@@ -1,9 +1,8 @@
-# Raw recordings stay on this machine (the README is kept)
-assets/videos/*
-!assets/videos/README.md
+# Raw recordings stay on this machine. Only checked, finished demos go in assets/videos/
 *.mp4
 *.mov
 *.mkv
+!assets/videos/*.mp4
 
 node_modules/
 

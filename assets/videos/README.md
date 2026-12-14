@@ -1,14 +1,12 @@
 # Videos
 
-**Raw recordings go in this folder. They are ignored by git** (only this README is committed).
-If you deploy by dragging the whole project folder onto a host, leave this folder's videos out.
+Finished demos in this folder are committed and served with the site.
 
-To publish a demo:
-1. Upload it to YouTube as **Unlisted**.
-2. Paste the link into `videoUrl` for that project in `data/projects.js`.
-3. Add a thumbnail (see `assets/images/projects/README.md`).
+1. Record with dummy data only, then watch the whole video before adding it. Anything here is public.
+2. Copy the `.mp4` here (keep it small, ideally under 10 MB).
+3. In `data/projects.js` set `videoUrl: "assets/videos/<name>.mp4"`. An unlisted YouTube link also works.
+4. Add a thumbnail (see `assets/images/projects/README.md`).
 
-The card shows the thumbnail with a play button. YouTube is contacted only after a click,
-through `youtube-nocookie.com`.
+The video loads only after a visitor presses play.
 
-Unlisted is not private: anyone with the link can watch. Record with dummy data only.
+Keep raw or unchecked recordings in the top-level `videos/` folder. Git ignores them.

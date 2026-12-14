@@ -24,12 +24,13 @@
 
   PROJECTS.forEach((p, i) => {
     const client = p.status === 'Case study';
-    const videoId = !client && p.videoUrl ? youTubeId(p.videoUrl) : null;
+    const file = !client && /\.mp4$/i.test(p.videoUrl) ? p.videoUrl : null;
+    const videoId = !client && !file && p.videoUrl ? youTubeId(p.videoUrl) : null;
     const picture = p.thumbnail ? `<img src="${esc(p.thumbnail)}" alt="" loading="lazy" width="640" height="360">` : '';
 
     // Media: a click-to-play thumbnail when there is a video, otherwise picture + "coming soon"
-    const media = videoId
-      ? `<button type="button" class="card__play" data-video="${videoId}" aria-label="Play demo video: ${esc(p.title)}">${picture}<span aria-hidden="true">▶</span></button>`
+    const media = file || videoId
+      ? `<button type="button" class="card__play" data-video="${esc(file || videoId)}" aria-label="Play demo video: ${esc(p.title)}">${picture}<span aria-hidden="true">▶</span></button>`
       : `${picture}<p class="card__pending">${client ? 'Screenshots coming soon' : 'Video coming soon'}</p>`;
 
     // Links: client work only ever shows a case study link
@@ -53,13 +54,23 @@
     root.appendChild(card);
   });
 
-  // Nothing from YouTube loads until a visitor presses play.
+  // No video (local file or YouTube) loads until a visitor presses play.
   root.addEventListener('click', (e) => {
     const button = e.target.closest('.card__play');
     if (!button) return;
+    const label = button.getAttribute('aria-label').replace('Play ', '');
+    if (button.dataset.video.endsWith('.mp4')) {
+      const video = document.createElement('video');
+      video.src = button.dataset.video;
+      video.controls = video.autoplay = video.playsInline = true;
+      video.setAttribute('aria-label', label);
+      button.replaceWith(video);
+      video.focus();
+      return;
+    }
     const frame = document.createElement('iframe');
     frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0`;
-    frame.title = button.getAttribute('aria-label').replace('Play ', '');
+    frame.title = label;
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';

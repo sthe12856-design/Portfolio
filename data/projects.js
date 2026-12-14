@@ -3,7 +3,7 @@
    status:       "Demo" | "Hackathon prototype" | "Personal project" | "Research project" | "Case study"
                  "Case study" = client/employer work: never shows a video, demo or repo.
    thumbnail:    "assets/images/projects/<slug>/thumbnail.webp" (under 200 KB)
-   videoUrl:     unlisted YouTube link (empty shows "Video coming soon")
+   videoUrl:     "assets/videos/<name>.mp4" or an unlisted YouTube link (empty shows "Video coming soon")
    repoUrl, demoUrl, caseStudyUrl: optional; buttons appear only when filled in */
 const PROJECTS = [
   {
@@ -21,7 +21,7 @@ const PROJECTS = [
     stack: ["Django 5.2", "HTMX", "Alpine.js", "Tailwind", "Chart.js", "PostgreSQL", "Docker Compose", "Azure App Service", "GitHub Actions", "Azure Blob Storage", "OpenRouter"],
     role: "Developer",                     // TODO: confirm your role in the team
     status: "Hackathon prototype",
-    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+    thumbnail: "assets/images/projects/dsac-reporting/thumbnail.webp", videoUrl: "assets/videos/dsac-demo.mp4", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
     title: "Funeral Cover Management System",
@@ -39,7 +39,7 @@ const PROJECTS = [
     stack: ["Flask", "SQLite"],
     role: "Developer",
     status: "Personal project",
-    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+    thumbnail: "assets/images/projects/mzansibuilds/thumbnail.webp", videoUrl: "assets/videos/mzansibuilds-demo.mp4", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
     title: "Isulami",
