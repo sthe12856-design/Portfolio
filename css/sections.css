@@ -76,3 +76,8 @@
   .js .rv, .js .skill-group .chip { opacity: 1 !important; transform: none !important; transition: none !important; }
   .chip:hover, .link-card:hover { transform: none !important; }
 }
+
+/* Skip layout and paint for sections that are off-screen (faster first load on phones). */
+.section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+/* Off again once an in-page link is used, so the scroll target is measured correctly (js/reveal.js). */
+.all-visible .section { content-visibility: visible; }
