@@ -1,58 +1,70 @@
 /* PROJECTS DATA: add a project by copying one object below. No HTML changes needed.
-   type:         "personal" or "research" (can show demo/video/repo) or "client" (case study only, never a demo or repo)
-   image:        screenshot path, e.g. "assets/img/my-project.jpg" (blur anything sensitive first)
-   videoUrl:     optional screen recording (.mp4/.webm file in assets/video/) used instead of the image
-   demoUrl, githubUrl, caseStudyUrl: optional; buttons only appear when filled in
-   Everything below is taken from your CV. Roles, outcomes and links marked TODO are for you to fill in. */
+   title, summary (one line), stack (tags), role
+   status:       "Demo" | "Hackathon prototype" | "Personal project" | "Research project" | "Case study"
+                 "Case study" = client/employer work: never shows a video, demo or repo.
+   thumbnail:    "assets/images/projects/<slug>/thumbnail.webp" (under 200 KB)
+   videoUrl:     unlisted YouTube link (empty shows "Video coming soon")
+   repoUrl, demoUrl, caseStudyUrl: optional; buttons appear only when filled in */
 const PROJECTS = [
   {
     title: "Phishing Email Detection for SMEs",
-    summary: "A lightweight machine learning framework for detecting phishing emails on resource-constrained devices used by small and medium enterprises. Trained and evaluated on a Kaggle dataset of about 82,000 emails and written up as an IEEE-style research paper.",
-    stack: ["Machine Learning"],        // TODO: add the languages and libraries you used
+    summary: "Lightweight machine learning framework for detecting phishing emails on SMEs' resource-constrained devices, trained on a Kaggle dataset of about 82,000 emails.",
+    stack: ["Machine Learning"],          // TODO: languages and libraries
     role: "Developer",
-    type: "research",
-    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""
-    // TODO: add results (only figures you are happy to publish) and the paper/publication status once decided.
-    // TODO: Gmail API demo is planned but NOT built yet. When it exists, put its link in demoUrl or its recording in videoUrl.
+    status: "Research project",
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+    // TODO: results (only figures you are happy to publish). Gmail API demo is NOT built yet.
   },
   {
-    title: "Face Recognition Attendance System",
-    summary: "Automated attendance using real-time face detection, with a Flask web interface for processing and logging.",
-    stack: ["Python", "Flask", "OpenCV", "Machine Learning"],
-    role: "Developer",                 // TODO: confirm your role (solo or team?)
-    type: "personal",
-    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""   // TODO: add screenshot/video + GitHub link
+    title: "DSAC Public Entities Reporting System",
+    summary: "SITA GovTech 2026 prototype linking public entity funding to targets, evidence, review and early-warning alerts, with trigger-enforced audit logs and an advisory-only AI assistant.",
+    stack: ["Django 5.2", "HTMX", "Alpine.js", "Tailwind", "Chart.js", "PostgreSQL", "Docker Compose", "Azure App Service", "GitHub Actions", "Azure Blob Storage", "OpenRouter"],
+    role: "Developer",                     // TODO: confirm your role in the team
+    status: "Hackathon prototype",
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
-    title: "Campus Security Alert",
-    summary: "Mobile app for reporting campus emergencies, with a panic button and real-time notifications to security control.",
-    stack: ["Android Studio", "Java", "Firebase"],
-    role: "Developer",                 // TODO: confirm your role
-    type: "personal",
-    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""   // TODO: add screenshot/video + GitHub link
+    title: "Funeral Cover Management System",
+    summary: "Funeral cover application and policy management system, built as a demo for a funeral insurance provider (not a live product).",
+    stack: ["Django", "PostgreSQL", "PayFast", "WhatsApp bot"],
+    role: "Developer",
+    status: "Demo",
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+    // The provider has not given permission to be named: keep their name and branding
+    // out of this file, the thumbnail, the video and any repo link.
   },
   {
     title: "MzansiBuilds",
-    summary: "Developer showcase platform built to a deadline for the Derivco full-stack coding challenge.",
-    stack: ["Flask", "SQLite", "SQLAlchemy", "Bootstrap"],
-    role: "Developer",                 // TODO: confirm your role
-    type: "personal",
-    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""   // TODO: add screenshot/video + GitHub link
+    summary: "A \"build in public\" platform where developers share projects, track progress through stages, find collaborators and celebrate finished work.",
+    stack: ["Flask", "SQLite"],
+    role: "Developer",
+    status: "Personal project",
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+  },
+  {
+    title: "Isulami",
+    summary: "Description coming soon.",   // TODO: one-line description
+    stack: [],                             // TODO: stack
+    role: "Developer",
+    status: "Coming soon",                 // TODO: Demo / Personal project / etc.
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
   },
   {
     title: "Incident Reporting System",
-    summary: "Incident reporting with real-time notifications and device-based sign-in that needs an authorised-device approval.",
+    summary: "Incident reporting with real-time notifications and device-based sign-in that needs authorised-device approval.",
     stack: ["Django Channels", "Redis", "FingerprintJS"],
-    role: "Developer at DMC Agency",
-    type: "client",
-    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""   // TODO: write case study (problem, outcome, blurred screenshots)
+    role: "Developer at DMC Agency",       // TODO: confirm your role
+    status: "Case study",
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+    // TODO: problem, outcome, blurred screenshots
   },
   {
     title: "Vehicle Tracking and Digital Scanning",
-    summary: "Designed the Azure infrastructure for a logistics client's vehicle tracking and scanning solution, with data sovereignty and POPIA in mind.",
+    summary: "Azure infrastructure design for a vehicle tracking and scanning solution in logistics, with data sovereignty and POPIA in mind.",
     stack: ["Azure", "PostgreSQL", "Blob Storage", "Redis Cache", "Service Bus"],
-    role: "Solution designer at DMC Agency",
-    type: "client",
-    image: "", videoUrl: "", demoUrl: "", githubUrl: "", caseStudyUrl: ""   // TODO: write case study (problem, outcome, diagram)
+    role: "Solution designer at DMC Agency",   // TODO: confirm your role
+    status: "Case study",
+    thumbnail: "", videoUrl: "", repoUrl: "", demoUrl: "", caseStudyUrl: ""
+    // TODO: problem, outcome, blurred screenshots
   }
 ];

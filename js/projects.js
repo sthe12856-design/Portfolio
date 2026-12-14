@@ -3,24 +3,39 @@
   const root = document.getElementById('project-list');
   const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  PROJECTS.forEach((p, i) => {
-    const client = p.type === 'client';
+  // Stack tags that have a logo in assets/icons/. Tags not listed here show as text only.
+  const ICONS = {
+    'Django': 'django', 'Django 5.2': 'django', 'Django Channels': 'django', 'Flask': 'flask', 'SQLite': 'sqlite',
+    'PostgreSQL': 'postgresql', 'HTMX': 'htmx', 'Alpine.js': 'alpinejs', 'Tailwind': 'tailwind', 'Chart.js': 'chartjs',
+    'Docker Compose': 'docker', 'GitHub Actions': 'githubactions', 'Azure': 'azure', 'Azure App Service': 'azure',
+    'Azure Blob Storage': 'azure', 'Blob Storage': 'azure', 'Service Bus': 'azure', 'Redis': 'redis',
+    'Redis Cache': 'redis', 'OpenRouter': 'openrouter', 'WhatsApp bot': 'whatsapp'
+  };
+  const MONO = ['django', 'flask']; // black logos, inverted on the dark theme
 
-    // Media: video if given, else screenshot, else a neutral placeholder
-    let media;
-    if (p.videoUrl) media = `<video controls preload="none" playsinline ${p.image ? `poster="${esc(p.image)}"` : ''} src="${esc(p.videoUrl)}"></video>`;
-    else if (p.image) media = `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" width="640" height="360">`;
-    else media = `<div class="card__placeholder" aria-hidden="true">${client ? 'Case study in progress' : 'Screenshot coming soon'}</div>`;
+  const chip = (name) => {
+    const icon = ICONS[name];
+    const img = icon ? `<img src="assets/icons/${icon}.svg" alt="" width="14" height="14" loading="lazy"${MONO.includes(icon) ? ' class="mono"' : ''}>` : '';
+    return `<li>${img}${esc(name)}</li>`;
+  };
+
+  // Accepts youtu.be, watch?v=, /embed/ and /shorts/ links
+  const youTubeId = (url) => (url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1];
+
+  PROJECTS.forEach((p, i) => {
+    const client = p.status === 'Case study';
+    const videoId = !client && p.videoUrl ? youTubeId(p.videoUrl) : null;
+    const picture = p.thumbnail ? `<img src="${esc(p.thumbnail)}" alt="" loading="lazy" width="640" height="360">` : '';
+
+    // Media: a click-to-play thumbnail when there is a video, otherwise picture + "coming soon"
+    const media = videoId
+      ? `<button type="button" class="card__play" data-video="${videoId}" aria-label="Play demo video: ${esc(p.title)}">${picture}<span aria-hidden="true">▶</span></button>`
+      : `${picture}<p class="card__pending">${client ? 'Screenshots coming soon' : 'Video coming soon'}</p>`;
 
     // Links: client work only ever shows a case study link
-    const links = [];
-    if (client) { if (p.caseStudyUrl) links.push(`<a class="btn btn--primary" href="${esc(p.caseStudyUrl)}">Read case study</a>`); }
-    else {
-      if (p.demoUrl) links.push(`<a class="btn btn--primary" href="${esc(p.demoUrl)}" target="_blank" rel="noopener">Live demo</a>`);
-      if (p.githubUrl) links.push(`<a class="btn" href="${esc(p.githubUrl)}" target="_blank" rel="noopener">GitHub</a>`);
-      if (p.caseStudyUrl) links.push(`<a class="btn" href="${esc(p.caseStudyUrl)}">Case study</a>`);
-    }
-    const linkHtml = links.length ? links.join('') : `<span class="card__soon">${client ? 'Case study coming soon' : 'Links coming soon'}</span>`;
+    const link = (url, label, primary) => url ? `<a class="btn${primary ? ' btn--primary' : ''}" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : '';
+    const links = (client ? '' : link(p.demoUrl, 'Live demo', true) + link(p.repoUrl, 'GitHub'))
+      + link(p.caseStudyUrl, 'Case study', client);
 
     const card = document.createElement('article');
     card.className = 'card rv';
@@ -28,13 +43,27 @@
     card.innerHTML = `
       <div class="card__media">${media}</div>
       <div class="card__body">
-        <p class="card__badge${client ? ' card__badge--client' : ''}">${client ? 'Client work · case study' : p.type === 'research' ? 'Research project' : 'Personal project'}</p>
+        <p class="card__badge${client ? ' card__badge--client' : ''}">${esc(p.status)}</p>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         <p class="card__role"><strong>Role:</strong> ${esc(p.role)}</p>
-        <ul class="tags">${p.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        <div class="card__links">${linkHtml}</div>
+        <ul class="tags">${p.stack.map(chip).join('')}</ul>
+        ${links ? `<div class="card__links">${links}</div>` : ''}
       </div>`;
     root.appendChild(card);
+  });
+
+  // Nothing from YouTube loads until a visitor presses play.
+  root.addEventListener('click', (e) => {
+    const button = e.target.closest('.card__play');
+    if (!button) return;
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&rel=0`;
+    frame.title = button.getAttribute('aria-label').replace('Play ', '');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    button.replaceWith(frame);
+    frame.focus();
   });
 })();
