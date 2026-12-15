@@ -18,6 +18,13 @@
 .facts li strong { font-weight: 600; }
 
 /* ---------- Skills ---------- */
+/* Photo sits at the bottom of the section, like a person leaning in from the edge */
+.section--photo { padding-bottom: 0; }
+.skills__photo { margin: 1rem auto 0; max-width: 30rem; position: relative; }
+.skills__photo::before { content: ""; position: absolute; inset: 12% 8% 0; border-radius: 50% 50% 0 0; z-index: 0;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%); }
+.skills__photo img { position: relative; z-index: 1; display: block; width: 100%; height: auto; 
+  -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
 .skill-group { margin-bottom: 2rem; }
 .skill-group h3 { margin: 0 0 .75rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
