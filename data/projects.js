@@ -34,7 +34,7 @@ const PROJECTS = [
   {
     title: "MzansiBuilds",
     summary: "A \"build in public\" platform where developers share projects, track progress through stages, find collaborators and celebrate finished work.",
-    stack: ["Flask", "SQLite"],
+    stack: ["Python","Flask", "SQLite"],
     role: "Developer",
     status: "Personal project",
     thumbnail: "assets/images/projects/mzansibuilds/thumbnail.webp", videoUrl: "assets/videos/mzansibuilds-demo.mp4", repoUrl: "", demoUrl: "", caseStudyUrl: ""

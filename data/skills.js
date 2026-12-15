@@ -21,7 +21,8 @@ const SKILLS = [
   { name: "Azure",              icon: "azure.svg",      category: "Cloud and Data" },
   { name: "PostgreSQL",         icon: "postgresql.svg", category: "Cloud and Data" },
   { name: "SQL",                icon: "sql.svg",        category: "Cloud and Data" },
-
+  { name: "DevOps",             icon: "devops.svg",     category: "Cloud and Data" },
+  
   { name: "Payment gateway APIs", icon: "payment.svg",  category: "APIs" },
   { name: "Chatbot APIs (WhatsApp)", icon: "chatbot.svg", category: "APIs" },
 
